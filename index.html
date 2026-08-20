@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haoyuan Wu — Embodied Intelligence &amp; Robot Learning</title>
+<meta name="description" content="Haoyuan Wu — incoming MSc student at CUHK. Research on embodied AI, VLA models, dexterous manipulation, sim-to-real and real-robot system integration.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f7f9fb;
+    --ink: #1f2937;
+    --ink-soft: #4b5563;
+    --accent: #0f4c81;
+    --accent-soft: #e8f0f9;
+    --line: #e5e9f0;
+    --card: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Top bar ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  nav .brand { font-weight: 700; color: var(--ink); }
+  nav .brand:hover { text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 22px; }
+  nav a { color: var(--ink-soft); font-size: 14.5px; }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  /* ---------- Header ---------- */
+  header.hero { padding: 64px 0 40px; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+  .hero-flex { display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }
+  .hero-photo {
+    width: 150px; height: 190px; object-fit: cover; border-radius: 10px;
+    border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(15,76,129,.12); flex-shrink: 0;
+  }
+  .hero-main { flex: 1; min-width: 260px; }
+  .hero-main h1 { font-size: 34px; letter-spacing: .5px; color: var(--ink); }
+  .hero-main .zh { color: var(--ink-soft); font-weight: 400; font-size: 18px; }
+  .hero-tagline { margin-top: 10px; font-size: 17px; font-weight: 500; color: var(--accent); }
+  .hero-sub { margin-top: 8px; color: var(--ink-soft); font-size: 15px; }
+  .hero-contact { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14.5px; }
+  .hero-contact span { color: var(--ink-soft); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 48px 0 8px; }
+  section h2 {
+    font-size: 21px; font-weight: 700; color: var(--ink);
+    margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+  }
+  section h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* Research interests chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    background: var(--accent-soft); color: var(--accent);
+    padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 500;
+  }
+
+  /* Publications */
+  .pub { margin-bottom: 18px; }
+  .pub .title { font-weight: 700; font-size: 15.5px; }
+  .pub .meta { color: var(--ink-soft); font-size: 14px; margin-top: 4px; }
+  .pub .abstract { font-size: 14.5px; margin-top: 6px; color: var(--ink); }
+
+  /* Experience / Projects */
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .item-head .name { font-weight: 700; font-size: 16px; }
+  .item-head .date { color: var(--ink-soft); font-size: 13.5px; white-space: nowrap; }
+  .item-head .role { color: var(--accent); font-size: 13.5px; font-weight: 600; margin-top: 2px; }
+  .item ul { margin-top: 10px; padding-left: 18px; }
+  .item li { font-size: 14.5px; margin-bottom: 6px; color: var(--ink); }
+  .item li b { color: var(--ink); }
+  .tag { display: inline-block; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink-soft); font-size: 12px; padding: 2px 9px; border-radius: 6px; margin-left: 6px; font-weight: 500; }
+  .demo-img { margin-top: 14px; border-radius: 8px; border: 1px solid var(--line); width: 100%; max-width: 480px; }
+
+  /* Honors */
+  .honors { list-style: none; }
+  .honors li { padding-left: 20px; position: relative; margin-bottom: 8px; font-size: 14.5px; }
+  .honors li::before { content: "🏅"; position: absolute; left: 0; top: 0; font-size: 13px; }
+
+  /* Skills */
+  .skills { display: flex; flex-direction: column; gap: 10px; }
+  .skills .row { font-size: 14.5px; }
+  .skills .row b { display: inline-block; min-width: 150px; color: var(--accent); }
+
+  /* Footer */
+  footer { margin-top: 56px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 13.5px; text-align: center; }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    header.hero { padding: 40px 0 28px; }
+    .hero-flex { flex-direction: column; align-items: flex-start; }
+    nav ul { gap: 12px; }
+    nav a { font-size: 13px; }
+    .hero-main h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Haoyuan Wu</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#honors">Honors</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-flex">
+    <img class="hero-photo" src="assets/photo.jpg" alt="Haoyuan Wu">
+    <div class="hero-main">
+      <h1>Haoyuan Wu <span class="zh">(吴浩源)</span></h1>
+      <div class="hero-tagline">Embodied Intelligence · Robot Learning · VLA · Sim-to-Real</div>
+      <div class="hero-sub">
+        B.Eng. Communication Engineering, Guangdong University of Technology (2022–2026, Rank 9 / Top 5%)<br>
+        MSc Integrated Circuits &amp; Microelectronics, The Chinese University of Hong Kong (2026, incoming)
+      </div>
+      <div class="hero-contact">
+        <a href="mailto:bridgesness@gmail.com">bridgesness@gmail.com</a>
+        <span>|</span>
+        <a href="mailto:148466788@qq.com">148466788@qq.com</a>
+        <span>|</span>
+        <span>+86 18127833914</span>
+        <span>|</span>
+        <a href="https://github.com/Bridgesness" target="_blank" rel="noopener">GitHub</a>
+        <span>|</span>
+        <a href="assets/Haoyuan_Wu_CV.pdf" target="_blank">CV (PDF)</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- About -->
+  <section id="about">
+    <h2>About</h2>
+    <p style="font-size:15px; margin-bottom:16px;">
+      I am an incoming MSc student at CUHK (Integrated Circuits &amp; Microelectronics, Fall 2026) working toward a
+      PhD in embodied AI. My research methodology is <b>reproduce → root-cause → principle</b>: I build and debug
+      real robot systems end-to-end — from ROS 2 control stacks and data pipelines to VLA model post-training and
+      edge deployment. I am actively seeking <b>RA opportunities</b> in embodied-AI / robotics labs.
+    </p>
+    <div class="chips">
+      <span class="chip">Vision-Language-Action (VLA)</span>
+      <span class="chip">Dexterous Manipulation</span>
+      <span class="chip">Sim-to-Real Transfer</span>
+      <span class="chip">Robot Learning from Demonstration</span>
+      <span class="chip">Edge AI Deployment</span>
+      <span class="chip">Real-Robot System Integration</span>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="pub">
+      <div class="title">
+        Ivan-ISTD: Rethinking Cross-domain Heteroscedastic Noise Perturbations in Infrared Small Target Detection
+        <span class="tag">SCI Q1 · 3rd author</span>
+      </div>
+      <div class="meta">
+        arXiv:2510.12241 &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2510.12241" target="_blank" rel="noopener">Paper</a>
+      </div>
+      <div class="abstract">
+        Proposed a two-stage framework: wavelet-guided cross-domain synthesis plus real-domain noise-invariance
+        learning, and constructed the Dynamic-ISTD cross-domain degradation benchmark; outperforms SOTA on multiple metrics.
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <h2>Research &amp; Engineering Experience</h2>
+
+    <div class="item">
+      <div class="item-head">
+        <div>
+          <div class="name">Wanren AI (Shenzhen) — Embodied-Intelligence Startup</div>
+          <div class="role">Research Intern · Dexterous-Hand Group</div>
+        </div>
+        <div class="date">Jun – Aug 2026</div>
+      </div>
+      <ul>
+        <li><b>Sim-to-real unified navigation system</b> (ROS 2 Humble + Nav2, personally led): one codebase for simulation and real robot — real failures first reproduced in simulation; 100 Hz differential-kinematics simulator with <b>9 parametric disturbance models</b>; <b>3-tier MPPI auto-tuning</b> keeps <b>72,000 samples at 20 Hz</b>; 5 Hz recovery state machine; solved <b>25 real-robot issues</b> (timestamp sync, localization, multi-publisher conflicts).</li>
+        <li><b>Dexterous-hand teleoperation optimization</b> (17-DOF tendon-driven hand): profiled the RS-485 hot path, cut per-frame bus round-trips 3 → 1 (<b>−87%</b>, 4.24 → 0.56 ms); root-caused the ~30 Hz cap to <b>15.6 ms Windows timer granularity</b> — switched to a 1 ms timer, raising control to <b>100 Hz</b>, latency <b>120 → 30 ms</b>.</li>
+        <li><b>Bimanual VLA data pipeline</b>: full teleoperation chain (data glove → joint retargeting → real-time control at <b>500 Hz control / 200 Hz observation</b>); timestamp-aligned multi-source recording; LeRobot-compatible <b>33-dim</b> action trajectories across ~10 manipulation tasks.</li>
+      </ul>
+      <img class="demo-img" src="assets/demo_dexterous.gif" alt="Dexterous hand teleoperation demo">
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <div>
+          <div class="name">LingBot-VLA — GDUT Robotics Lab</div>
+          <div class="role">VLA Post-Training &amp; Deployment on Ant-Lingbo Hardware</div>
+        </div>
+        <div class="date">Jul 2026</div>
+      </div>
+      <ul>
+        <li><b>End-to-end VLA post-training</b>: Qwen2.5-VL-3B vision-language backbone + <b>diffusion action decoder</b>, up to <b>75-dim</b> action space; LeRobot v2.1/v3.0 bimanual data collection with mean/std &amp; bounds_99 normalization.</li>
+        <li><b>FSDP2 full fine-tuning</b> on 4×A100-40G (micro-batch / gradient accumulation / Flash-Attention) with open-loop <b>MSE/MAE evaluation</b>; cloud-edge split deployment (cloud GPU inference + local arm execution) with <b>MessagePack</b> serialization at <b>15 Hz</b> real-time chunked control.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <div>
+          <div class="name">Pony.ai (Beijing)</div>
+          <div class="role">MCU Firmware Intern · Robotaxi Mass Production (GAC Kunlun)</div>
+        </div>
+        <div class="date">Nov 2025 – May 2026</div>
+      </div>
+      <ul>
+        <li><b>Camera-trigger migration to hardware PWM</b>: replaced software GPIO polling (10 Hz, ±3–5 ms jitter) with <b>TC39B GTM/TOM hardware PWM + PTP phase calibration</b> aligned to the vehicle <b>gPTP master clock</b> — <b>30 Hz, 4 independent channels, &lt;50 µs jitter, near-zero CPU</b>; verified with 4-ch oscilloscope and 50 h stress test.</li>
+        <li>Studied the mass-production <b>ESW architecture</b> and 5-layer CAN stack (ISR–Task separation, BusOff recovery); built Linux/Python/CANoe automated validation for CAN/Ethernet, improving fleet-test efficiency by <b>~20%</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <div class="item">
+      <div class="item-head">
+        <div>
+          <div class="name">openarm-vla-platform</div>
+          <div class="role">OpenArm + 17-DOF dexterous hand · ROS 2 data pipeline · Pi0.5-class VLA support</div>
+        </div>
+        <div class="date"><a href="https://github.com/Bridgesness/openarm-vla-platform" target="_blank" rel="noopener">GitHub →</a></div>
+      </div>
+      <ul>
+        <li>Real-time teleoperation stack (data glove → UDP → joint-mapping → servo command), synchronized multi-camera + joint-state logging, LeRobot v3.0 export; demo GIFs of bimanual data collection, grasp and ball-catch included in the repo.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <div>
+          <div class="name">LingBot-VLA</div>
+          <div class="role">End-to-end VLA: Qwen2.5-VL-3B + Diffusion Policy · 75-DoF · FSDP2 training</div>
+        </div>
+        <div class="date"><a href="https://github.com/Bridgesness/lingbot-vla" target="_blank" rel="noopener">GitHub →</a></div>
+      </div>
+      <ul>
+        <li>Vision-language backbone with diffusion action decoder; distributed fine-tuning on 4×A100 with FSDP2; cloud-edge split real-time deployment at 15 Hz.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <div>
+          <div class="name">STM32F750 + FreeRTOS Sorting Robot</div>
+          <div class="role">Team Lead · National 2nd Prize, China Robot Competition / RoboCup</div>
+        </div>
+        <div class="date"><a href="https://github.com/Bridgesness/stm32-sorting-robot" target="_blank" rel="noopener">GitHub →</a></div>
+      </div>
+      <ul>
+        <li>Dual-CAN actuator network (bus load <b>12% → 6%</b> via independent IDs + hardware FilterBank + FIFO split); UART DMA/IDLE protocol with CRC8/ACK; OpenMV vision; encoder + IMU fusion with trapezoidal velocity planning and PID closed loop.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Honors -->
+  <section id="honors">
+    <h2>Selected Honors</h2>
+    <ul class="honors">
+      <li><b>National 2nd Prize</b> &amp; Regional 3rd, China Robot Competition / RoboCup China (team lead)</li>
+      <li><b>Blue Bridge Cup</b> — Provincial 1st Prize (embedded)</li>
+      <li><b>Guangdong Provincial</b> — 1st Prize (intelligent delivery)</li>
+      <li><b>iCAN</b> — South-China 2nd Prize</li>
+      <li>1st-class university scholarship ×2 — <b>7 national + 11 provincial awards</b> overall</li>
+    </ul>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="row"><b>Robotics / Embodied AI</b>ROS 2 · Nav2 · MPPI · RTAB-Map · AMCL · ros2_control · Diffusion Policy · LfD · LeRobot · FSDP2</div>
+      <div class="row"><b>Edge AI Deployment</b>RKNN-Toolkit2 · ONNX · TensorRT · RK3588 (6 TOPS NPU) · Jetson AGX Orin · Model Quantization &amp; Operator Fusion</div>
+      <div class="row"><b>Embedded / Languages</b>STM32 · FreeRTOS · Infineon TC39B · CAN-FD / SocketCAN · RS485 · Linux · Git · Docker · C · C++ · Python · PyTorch · IELTS 6.5 (Reading 7.5)</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Haoyuan Wu &nbsp;·&nbsp; Shenzhen → Hong Kong (Sep 2026) &nbsp;·&nbsp; Open to RA / research collaboration in embodied-AI labs &nbsp;·&nbsp; © 2026
+  </div>
+</footer>
+
+</body>
+</html>
